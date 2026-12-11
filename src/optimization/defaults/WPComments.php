@@ -69,7 +69,8 @@ class WPComments {
 	public function filter_rest_endpoints( $endpoints ) {
 		if ( ! empty( $endpoints ) ) {
 			foreach ( $endpoints as $key => $endpoint ) {
-				if ( strpos( $key, 'comments' ) ) {
+				// Only core routes, so plugin routes that contain "comments" in their path stay.
+				if ( 0 === strpos( $key, '/wp/v2/comments' ) ) {
 					unset( $endpoints[ $key ] );
 				}
 			}
