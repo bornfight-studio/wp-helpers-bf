@@ -21,7 +21,7 @@ class WPPosts {
 
 
 	/**
-	 * Remove the comments endpoint for the REST API
+	 * Remove the core posts endpoints from the REST API
 	 *
 	 * @param $endpoints
 	 *
@@ -30,7 +30,8 @@ class WPPosts {
 	public function filter_rest_endpoints( $endpoints ) {
 		if ( ! empty( $endpoints ) ) {
 			foreach ( $endpoints as $key => $endpoint ) {
-				if ( strpos( $key, 'posts' ) ) {
+				// Only core routes: plugins such as WPML register their own /posts routes (e.g. /wpml/v1/posts/...).
+				if ( 0 === strpos( $key, '/wp/v2/posts' ) ) {
 					unset( $endpoints[ $key ] );
 				}
 			}
